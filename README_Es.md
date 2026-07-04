@@ -236,15 +236,32 @@ CLI en lugar de por el portal web.
      --storage-account diabetesmodelo
    ```
 
-5. Instalar Azure Functions Core Tools y desplegar el codigo:
+5. Instalar Azure Functions Core Tools, inicializar el proyecto y rellenar
+   `local.settings.json` con la cadena de conexion de la Storage Account (este archivo esta
+   excluido via `.gitignore` porque contiene credenciales):
 
    ```bash
    npm install -g azure-functions-core-tools@4 --unsafe-perm true
    func init --worker-runtime python --language python
+   ```
+
+   ```json
+   {
+     "IsEncrypted": false,
+     "Values": {
+       "AzureWebJobsStorage": "<cadena de conexion de la storage account>",
+       "FUNCTIONS_WORKER_RUNTIME": "python"
+     }
+   }
+   ```
+
+6. Desplegar el codigo:
+
+   ```bash
    func azure functionapp publish diabetes-predictor
    ```
 
-6. Verificar con una llamada `curl` al endpoint, como en la seccion de resultado.
+7. Verificar con una llamada `curl` al endpoint, como en la seccion de resultado.
 
 ## Limitaciones y posibles mejoras
 

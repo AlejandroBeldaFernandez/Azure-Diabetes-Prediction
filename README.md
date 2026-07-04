@@ -235,15 +235,32 @@ it through the CLI instead of the web portal.
      --storage-account diabetesmodelo
    ```
 
-5. Install Azure Functions Core Tools and deploy the code:
+5. Install Azure Functions Core Tools, initialize the project and fill in
+   `local.settings.json` with the Storage Account connection string (this file is excluded
+   via `.gitignore` since it holds credentials):
 
    ```bash
    npm install -g azure-functions-core-tools@4 --unsafe-perm true
    func init --worker-runtime python --language python
+   ```
+
+   ```json
+   {
+     "IsEncrypted": false,
+     "Values": {
+       "AzureWebJobsStorage": "<storage account connection string>",
+       "FUNCTIONS_WORKER_RUNTIME": "python"
+     }
+   }
+   ```
+
+6. Deploy the code:
+
+   ```bash
    func azure functionapp publish diabetes-predictor
    ```
 
-6. Verify with a `curl` call to the endpoint, as shown in the Result section.
+7. Verify with a `curl` call to the endpoint, as shown in the Result section.
 
 ## Limitations and possible improvements
 
